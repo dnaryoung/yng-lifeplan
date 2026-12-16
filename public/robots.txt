@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /individual-
+Disallow: /couples-
+Disallow: /business-
+Disallow: /api/
