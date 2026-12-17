@@ -55,7 +55,19 @@ button{font:inherit;cursor:pointer}
 .room p{color:#D6D3E8;font-size:14px;margin:8px 0 0}
 .room .btn{color:var(--sh);margin-top:10px}
 </style>
-<style>.lkimg img{height:30px;width:auto;display:block}.cv-title h1.lgh img{display:block;width:min(100%,520px);height:auto;margin-bottom:6px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}.cv-title h1.lgh em{font-size:.55em}.screen .ttl{font-size:5.4cqw;max-width:66%;top:27%}</style></head>
+<style>.tv{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;aspect-ratio:1242/1272;position:relative;isolation:isolate;filter:drop-shadow(0 28px 36px rgba(0,0,0,.35))}
+.tv::after{display:none!important}
+.tv::before{content:"";position:absolute;inset:0;background:url(/assets/tv-frame.webp) center/100% 100% no-repeat;z-index:10;pointer-events:none}
+.tv .screen{position:absolute;left:8.9%;top:9.9%;width:80.6%;height:60.3%;aspect-ratio:auto;border-radius:1.5%;filter:none}
+.scrvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;transform:scale(1.14)}
+@media (prefers-reduced-motion:reduce){.scrvid{display:none}.tv .price b{animation:none}}
+.tv .osd{font-size:3.6cqw;top:8%!important}.tv .osd[style*="left"]{left:9%!important}.tv .osd[style*="right"]{right:9%!important}
+.tv .burst{right:11%;top:17%;width:18%}.tv .burst span{font-size:2cqw}
+.tv .ttl{left:10%;top:29%;font-size:4.8cqw!important;max-width:60%!important}
+.tv .price{right:11%;top:52%}.tv .price b{font-size:9.5cqw;color:#C63F3E;-webkit-text-stroke:.5cqw #EAC119;paint-order:stroke fill;text-shadow:.7cqw .7cqw 0 #1D1D1B;animation:lpflash 2.4s steps(1) infinite}.tv .price small{font-size:1.9cqw}
+@keyframes lpflash{0%,100%{opacity:1}50%{opacity:.35}}
+.tv .order{left:10%;right:10%;bottom:10%}.tv .order small{font-size:1.9cqw}.tv .order b{font-size:3.7cqw}
+</style><style>.lkimg img{height:30px;width:auto;display:block}.cv-title h1.lgh img{display:block;width:min(100%,520px);height:auto;margin-bottom:6px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}.cv-title h1.lgh em{font-size:.55em}.screen .ttl{font-size:5.4cqw;max-width:66%;top:27%}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="yng" viewBox="0 0 3436 2243"><g transform="translate(0,2243) scale(0.1,-0.1)" fill="currentColor"><path d="M28030 22424 c-25 -2 -108 -8 -185 -14 -321 -25 -677 -90 -1005 -185 -1069 -310 -1992 -967 -2577 -1837 -117 -174 -177 -277 -272 -467 -206 -411 -326 -811 -388 -1286 -17 -134 -18 -448 -18 -7700 0 -7188 1 -7567 18 -7705 62 -509 175 -916 377 -1361 346 -761 1002 -1329 1889 -1633 882 -303 1938 -307 2801 -11 592 204 1080 543 1349 938 l32 47 186 0 c172 0 185 -1 178 -17 -14 -37 -268 -700 -281 -735 l-13 -38 2114 0 2115 0 0 6385 0 6385 -2505 0 -2505 0 0 -1945 0 -1945 355 0 355 0 0 -2264 c0 -2461 3 -2324 -55 -2486 -44 -123 -110 -224 -215 -331 -167 -170 -340 -262 -592 -315 -119 -25 -333 -24 -454 4 -415 94 -727 377 -826 752 l-23 85 0 6475 c0 6215 1 6478 18 6540 59 212 136 340 292 489 389 369 1022 400 1465 70 181 -134 298 -302 364 -524 21 -69 21 -86 24 -1197 l2 -1128 2150 0 2150 0 0 1463 c0 1216 -3 1490 -15 1618 -89 936 -508 1797 -1211 2491 -370 365 -744 630 -1225 868 -549 271 -1076 421 -1744 496 -129 15 -287 17 -1115 19 -531 1 -985 1 -1010 -1z"/><path d="M31 21888 c15 -68 858 -3739 1873 -8159 l1846 -8037 0 -2636 0 -2636 2150 0 2150 0 0 2618 -1 2617 1558 6785 1558 6785 3 -9403 2 -9402 2150 0 2150 0 0 4430 0 4430 190 0 189 0 60 -188 c33 -103 654 -2068 1381 -4367 726 -2299 1330 -4208 1341 -4243 l21 -62 2149 0 2149 0 0 10795 0 10795 -2150 0 -2150 0 0 -4425 0 -4425 -188 0 -189 0 -149 473 c-83 259 -712 2251 -1399 4424 l-1250 3953 -3987 0 c-2194 0 -3988 -1 -3988 -2 -1 -2 -328 -1985 -729 -4408 l-727 -4405 -140 -3 -140 -3 -718 4353 c-395 2394 -723 4379 -728 4411 l-10 57 -2153 0 -2152 0 28 -122z"/></g></symbol></svg>
 
@@ -133,6 +145,7 @@ button{font:inherit;cursor:pointer}
   </div>
   <figure style="margin:0">
    <div class="tv"><div class="screen">
+    <video class="scrvid" src="/assets/tv-screen.mp4" poster="/assets/tv-screen-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <span class="osd" style="left:5%;top:4%">CH 27</span><span class="osd" style="right:5%;top:4%" id="osdTime">PLAY ▶</span>
     <div class="burst"><span>Free<br>add-on</span></div>
     <div class="ttl">Your life called.<em>It wants a plan.</em></div>
