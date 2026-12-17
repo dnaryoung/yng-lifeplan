@@ -49,6 +49,8 @@ a{color:inherit}
 @keyframes crtRoll{to{background-position:0 130%,0 0}}
 @keyframes crtFlick{0%{opacity:.55}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hero::after{animation:none;opacity:.6}}
+.scrvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scrvid{display:none}}
 .screen .ttl{font-size:5.4cqw;max-width:66%;top:27%}
 </style>
 </head>
@@ -87,9 +89,9 @@ a{color:inherit}
 .ttl em{display:block;color:var(--mus);font-style:italic}
 .price{position:absolute;right:7%;top:52%;z-index:3;text-align:right}
 .price small{display:block;font:700 2.2cqw/1 Archivo;text-transform:uppercase;letter-spacing:.04em}
-.price b{display:block;font:italic 900 11cqw/.9 Archivo;color:var(--mus);text-shadow:.6cqw .6cqw 0 var(--blk);animation:flash 2.4s steps(1) infinite}
+.price b{display:block;font:italic 900 11cqw/.9 Archivo;color:#C63F3E;-webkit-text-stroke:.5cqw #EAC119;paint-order:stroke fill;text-shadow:.7cqw .7cqw 0 var(--blk);animation:flash 2.4s steps(1) infinite}
 .price sup{font-size:.4em;vertical-align:top}
-@keyframes flash{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.35}}
 .order{position:absolute;left:7%;right:7%;bottom:6%;z-index:3}
 .order small{display:block;font:700 2.2cqw/1.2 Archivo;text-transform:uppercase;letter-spacing:.04em}
 .order b{display:block;font:italic 900 4.2cqw/1 Archivo;color:var(--mus);text-shadow:.4cqw .4cqw 0 var(--blk);margin-top:1cqw;white-space:nowrap}
@@ -102,6 +104,7 @@ a{color:inherit}
   <div class="ctas"><a class="btn y" href="#guide">Order now · $19.95</a></div>
  </div>
  <div class="set" aria-hidden="true"><div class="screen">
+  <video class="scrvid" src="/assets/tv-screen.mp4" poster="/assets/tv-screen-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <span class="osd" style="left:5%;top:4%">CH 27</span><span class="osd" style="right:5%;top:4%" id="clock">PLAY ▶</span>
   <div class="burst"><span>Individual<br>or<br>couples</span></div>
   <div class="ttl">Your life called.<em>It wants a plan.</em></div>
