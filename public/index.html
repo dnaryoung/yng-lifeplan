@@ -119,6 +119,92 @@ a{color:inherit}
 </div></section>
 
 <style>
+.demo{background:var(--blk);color:var(--sh);padding:clamp(56px,7vw,96px) 0 clamp(48px,6vw,80px);overflow:hidden}
+.demo .hd h2{color:var(--sh)}
+.demo .hd h2 em{font-style:normal;color:var(--mus)}
+.demo .hd p{color:#B9B3A8}
+.demo .kick{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.demo .live{background:var(--red);color:var(--sh);padding:5px 10px;animation:dblink 1.2s steps(1) infinite}
+.demo .kick .px{color:var(--sky)}
+@keyframes dblink{50%{opacity:.35}}
+.reel{display:flex;gap:clamp(18px,3vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 4px 34px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.shot{flex:0 0 clamp(230px,24vw,268px);scroll-snap-align:start;min-width:0;position:relative}
+.phone{position:relative;background:#0E0E0D;border:2px solid #3A3936;border-radius:34px;padding:10px;box-shadow:8px 8px 0 var(--cob)}
+.phone img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:25px}
+.shot .cap{margin-top:18px}
+.shot .cap b{display:block;font:400 26px/1 Anton;text-transform:uppercase;color:var(--mus)}
+.shot .cap span{display:block;margin-top:6px;font-size:15px;color:#DCD6CB}
+.shot .sb{position:absolute;right:-14px;top:-16px;width:92px;z-index:3}
+.shot .sb span{font-size:12px}
+.rctl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rctl .note{color:#8E887E}
+.rbtn{display:flex;gap:10px}
+.rbtn button{width:52px;height:52px;border:3px solid var(--sh);background:transparent;color:var(--sh);font:400 22px/1 Anton;cursor:pointer}
+.rbtn button:hover{background:var(--mus);color:var(--blk);border-color:var(--mus)}
+.rbtn button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+.book{background:var(--mus);color:var(--blk);padding:clamp(56px,7vw,96px) 0;overflow:hidden}
+.bgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+.book h2{font:400 clamp(44px,6.5vw,84px)/.88 Anton;text-transform:uppercase;margin:10px 0 18px}
+.book h2 em{font-style:normal;color:var(--red)}
+.book p{font-size:17px;max-width:40ch;margin:0 0 14px}
+.book ul{list-style:none;padding:0;margin:0 0 20px}
+.book li{padding:9px 0;border-top:2px solid var(--blk);font-weight:600}
+.book li:last-child{border-bottom:2px solid var(--blk)}
+.book .px{color:var(--blk)}
+.fan{position:relative;height:clamp(360px,44vw,560px)}
+.fan figure{position:absolute;top:6%;margin:0;width:46%;border:3px solid var(--blk);box-shadow:8px 8px 0 var(--blk);background:var(--sh);transition:transform .25s}
+.fan figure img{display:block;width:100%;aspect-ratio:612/792}
+.fan figure:nth-of-type(1){left:0;transform:rotate(-8deg);z-index:1}
+.fan figure:nth-of-type(2){left:18%;transform:rotate(-3deg) translateY(-4%);z-index:2}
+.fan figure:nth-of-type(3){left:36%;transform:rotate(3deg);z-index:3}
+.fan figure:nth-of-type(4){left:54%;transform:rotate(8deg) translateY(4%);z-index:4}
+.fan figure:hover{transform:rotate(0) translateY(-6%) scale(1.04);z-index:5}
+.fan .sb{right:0;top:-4%;width:124px;z-index:6;background:var(--red)}
+.fan .sb span{color:var(--sh)}
+.fan .sb span{font-size:14px}
+@media(max-width:600px){.fan{height:auto;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px}.fan figure{position:relative;flex:0 0 72%;left:auto!important;top:auto;transform:none!important;scroll-snap-align:start}.fan .sb{display:none}.fan figure:nth-of-type(4){order:-1}}
+@media (prefers-reduced-motion:reduce){.demo .live{animation:none}.fan figure{transition:none}}
+</style>
+<section class="demo" id="demo"><div class="wrap">
+ <div class="kick"><span class="px live">Live demonstration</span><span class="px">Sample plan</span></div>
+ <div class="hd"><h2>Here's what's <em>inside.</em></h2></div>
+ <div class="reel" id="reel" tabindex="0" aria-label="Sample screens from the Life Plan">
+  <figure class="shot"><div class="sb"><span>8<br>areas</span></div><div class="phone"><img src="/assets/demo/s1.webp" alt="The audit: scoring health, work, money and home from 1 to 10" loading="lazy"></div><figcaption class="cap"><b>01 · The audit</b><span>Score eight areas of your life, 1 to 10.</span></figcaption></figure>
+  <figure class="shot"><div class="phone"><img src="/assets/demo/s2.webp" alt="Three words for who you are becoming: Rested, Brave, Generous" loading="lazy"></div><figcaption class="cap"><b>02 · Who you're becoming</b><span>Three words. Your values. Your strengths.</span></figcaption></figure>
+  <figure class="shot"><div class="sb"><span>Two<br>phones</span></div><div class="phone"><img src="/assets/demo/s3.webp" alt="Couples version: Jordan's answer with Sam's answer revealed underneath" loading="lazy"></div><figcaption class="cap"><b>Couples · The reveal</b><span>Answer on your own phone. Then reveal your partner's.</span></figcaption></figure>
+  <figure class="shot"><div class="phone"><img src="/assets/demo/s4.webp" alt="Ideal day, hour by hour, starting at 6:30 AM" loading="lazy"></div><figcaption class="cap"><b>08 · Your ideal day</b><span>An ordinary weekday a year from now, hour by hour.</span></figcaption></figure>
+  <figure class="shot"><div class="sb"><span>90<br>days</span></div><div class="phone"><img src="/assets/demo/s5.webp" alt="The 90-day plan: three goals, one daily action and the first three steps with dates" loading="lazy"></div><figcaption class="cap"><b>11 · The 90-day plan</b><span>Three goals. One daily action. First steps with dates.</span></figcaption></figure>
+ </div>
+ <div class="rctl"><span class="px note">Swipe or use the arrows</span><div class="rbtn"><button type="button" id="rPrev" aria-label="Previous screen">&larr;</button><button type="button" id="rNext" aria-label="Next screen">&rarr;</button></div></div>
+</div></section>
+
+<section class="book" id="handbook"><div class="wrap bgrid">
+ <div>
+  <span class="px">And then</span>
+  <h2>It prints your <em>handbook.</em></h2>
+  <p>When you're done, the plan turns into a handbook with your name on it. Download it as a PDF, print it, keep it on the fridge.</p>
+  <ul><li>Your whole plan, section by section</li><li>A 90-day commitment card</li><li>A check-in calendar for the next 13 weeks</li></ul>
+  <span class="px">Sample handbook · Jordan is made up</span>
+ </div>
+ <div class="fan">
+  <div class="sb"><span>Printed<br>by you</span></div>
+  <figure><img src="/assets/demo/h2.webp" alt="Handbook page: the audit with scores for eight areas" loading="lazy"></figure>
+  <figure><img src="/assets/demo/h3.webp" alt="Handbook page: people and the ideal day" loading="lazy"></figure>
+  <figure><img src="/assets/demo/h4.webp" alt="Handbook page: the 90-day commitment card and check-in calendar" loading="lazy"></figure>
+  <figure><img src="/assets/demo/h1.webp" alt="Handbook cover: Your Life Plan, prepared for Jordan" loading="lazy"></figure>
+ </div>
+</div></section>
+<script>
+{const r=document.getElementById('reel'),step=()=>{const s=r.querySelector('.shot');return s?s.getBoundingClientRect().width+24:300};
+document.getElementById('rPrev').addEventListener('click',()=>r.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('rNext').addEventListener('click',()=>r.scrollBy({left:step(),behavior:'smooth'}));
+r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:-step(),behavior:'smooth'})}});}
+</script>
+
+<style>
 .guide{background:var(--sh);color:var(--blk);padding:clamp(56px,7vw,96px) 0}
 .hd{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .hd h2{font:400 clamp(40px,6vw,72px)/.9 Anton;text-transform:uppercase}
