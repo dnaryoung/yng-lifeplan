@@ -301,6 +301,7 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 .steps>div{background:var(--blk);padding:22px}
+.steps img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:2px solid #3A3936;margin-bottom:16px}
 .steps b{display:block;font:400 44px/1 VT323,monospace;color:var(--mus)}
 .steps h3{font:400 24px/1 Anton;text-transform:uppercase;margin:8px 0}
 .steps p{color:#B9B4A9;font-size:15px;margin:0}
@@ -308,10 +309,10 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
 <section class="how" id="how"><div class="wrap">
  <h2>How it works</h2>
  <div class="steps">
-  <div><b>01</b><h3>Order</h3><p>Pick Individual or Couples. Checkout takes a minute.</p></div>
-  <div><b>02</b><h3>Open your link</h3><p>It's on the screen and in your email. Works on any phone or computer.</p></div>
-  <div><b>03</b><h3>Plan it out</h3><p>Three sittings. Your answers save as you go. Couples join with a code.</p></div>
-  <div><b>04</b><h3>Keep the plan</h3><p>Download your handbook, commitment card and check-in calendar.</p></div>
+  <div><img src="/assets/how/step-1-order.webp" alt="A hand holding a phone on the Individual plan, with the $19.95 price and the Order Individual button" width="1200" height="900" loading="lazy"><b>01</b><h3>Order</h3><p>Pick Individual or Couples. Checkout takes a minute.</p></div>
+  <div><img src="/assets/how/step-2-open-your-link.webp" alt="A hand holding a phone showing the Your Life Plan is ready email, thumb on Open your plan" width="1200" height="900" loading="lazy"><b>02</b><h3>Open your link</h3><p>It's on the screen and in your email. Works on any phone or computer.</p></div>
+  <div><img src="/assets/how/step-3-plan-it-out.webp" alt="A thumb scoring an area from 1 to 10 on the audit section of the workbook" width="1200" height="900" loading="lazy"><b>03</b><h3>Plan it out</h3><p>Three sittings. Your answers save as you go. Couples join with a code.</p></div>
+  <div><img src="/assets/how/step-4-keep-the-plan.webp" alt="Two hands holding the printed handbook cover and the 90-day commitment card page" width="1200" height="900" loading="lazy"><b>04</b><h3>Keep the plan</h3><p>Download your handbook, commitment card and check-in calendar.</p></div>
  </div>
 </div></section>
 
