@@ -213,7 +213,7 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
 @media(max-width:820px){.prog{grid-template-columns:1fr}}
 .card{background:var(--cob);color:var(--sh);display:flex;flex-direction:column;position:relative;border:3px solid var(--blk);box-shadow:8px 8px 0 var(--blk)}
 .card .bar{height:12px;background:var(--c)}
-.card .cph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.card .cph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--blk)}
 .card>.sb{z-index:4}
 .card .in{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
 .card .px{color:var(--sky)}
@@ -233,7 +233,7 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
  <div class="prog">
   <article class="card" style="--c:var(--mus)">
    <div class="bar" style="background:var(--sky)"></div>
-   <img class="cph" src="/assets/cards/individual-keshia-phone.webp" alt="Keshia smiling on a cream corded phone" width="1200" height="900" loading="lazy">
+   <video class="cph" src="/assets/cards/individual-keshia-phone.mp4" poster="/assets/cards/individual-keshia-phone.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="Keshia picks up a cream corded phone and smiles at the camera"></video>
    <div class="in">
     <span class="px">Channel 27 · for one</span>
     <h3>Individual</h3>
@@ -252,7 +252,7 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
   <article class="card" style="--c:var(--pink)">
    <div class="sb"><span>Two<br>phones</span></div>
    <div class="bar" style="background:var(--pink)"></div>
-   <img class="cph" src="/assets/cards/couples-dnar-phone.webp" alt="D'Nar smiling on a cream corded phone" width="1200" height="900" loading="lazy">
+   <video class="cph" src="/assets/cards/couples-dnar-phone.mp4" poster="/assets/cards/couples-dnar-phone.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="D'Nar on a cream corded phone"></video>
    <div class="in">
     <span class="px">Channel 27 · for two</span>
     <h3>Couples</h3>
@@ -291,7 +291,7 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
   <div class="px" style="color:var(--sh)">But wait</div>
   <h2>There's<br>more.</h2>
   <p>Every Life Plan comes with two bonuses built in, and the Business Life Plan is yours free.</p>
-  <video class="wv" src="/assets/more/keshia-phone.mp4" poster="/assets/more/keshia-phone.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="Keshia picks up a cream corded phone and smiles at the camera"></video>
+  <img class="wv" src="/assets/more/keshia-phone.webp" alt="Keshia smiling on a cream corded phone" width="1200" height="900" loading="lazy">
  </div>
  <div class="bonus">
   <div><div><b>90-day commitment card</b><span class="d">Your daily action and three goals on one printable card.</span></div><span class="v">Free<br>bonus</span></div>
