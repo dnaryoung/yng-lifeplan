@@ -233,7 +233,7 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
  <div class="prog">
   <article class="card" style="--c:var(--mus)">
    <div class="bar" style="background:var(--sky)"></div>
-   <video class="cph" src="/assets/cards/individual-keshia-phone.mp4" poster="/assets/cards/individual-keshia-phone.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="Keshia picks up a cream corded phone and smiles at the camera"></video>
+   <img class="cph" src="/assets/cards/individual-keshia-phone.gif" alt="Keshia picks up a cream corded phone and smiles at the camera" width="480" height="360">
    <div class="in">
     <span class="px">Channel 27 · for one</span>
     <h3>Individual</h3>
@@ -252,7 +252,7 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
   <article class="card" style="--c:var(--pink)">
    <div class="sb"><span>Two<br>phones</span></div>
    <div class="bar" style="background:var(--pink)"></div>
-   <video class="cph" src="/assets/cards/couples-dnar-phone.mp4" poster="/assets/cards/couples-dnar-phone.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="D'Nar on a cream corded phone"></video>
+   <img class="cph" src="/assets/cards/couples-dnar-phone.gif" alt="D'Nar on a cream corded phone" width="480" height="360">
    <div class="in">
     <span class="px">Channel 27 · for two</span>
     <h3>Couples</h3>
@@ -336,11 +336,11 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
 .hgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 @media(max-width:700px){.hgr{grid-template-columns:1fr;gap:32px;padding-right:8px}}
 .hgr figure{margin:0}
-.hgr video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--blk);border:3px solid var(--blk);box-shadow:8px 8px 0 var(--mus)}
+.hgr img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--blk);border:3px solid var(--blk);box-shadow:8px 8px 0 var(--mus)}
 </style>
 <section class="hosts" id="hosts"><div class="wrap"><div class="px">Your hosts</div><h2>Meet the hosts</h2>
-<div class="hgr"><figure><video src="/assets/hosts/keshia-host-card.mp4" poster="/assets/hosts/keshia-host-card.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="Keshia, Certified Life Planner, certified by D'Nar, turns to the camera and smiles"></video></figure>
-<figure><video src="/assets/hosts/dnar-host-card.mp4" poster="/assets/hosts/dnar-host-card.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="D'Nar, The Mastermind, walks in and points at the camera"></video></figure></div>
+<div class="hgr"><figure><img src="/assets/hosts/keshia-host-card.gif" alt="Keshia, Certified Life Planner, certified by D'Nar, turns to the camera and smiles" width="480" height="360"></figure>
+<figure><img src="/assets/hosts/dnar-host-card.gif" alt="D'Nar, The Mastermind, walks in and points at the camera" width="480" height="360"></figure></div>
 </div></section>
 <section class="end"><div class="wrap">
  <div class="px" style="color:var(--sky)">Lines are open</div>
