@@ -327,16 +327,14 @@ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();r.s
 .hosts{background:var(--cob);padding:clamp(48px,6vw,80px) 0;color:var(--sh)}
 .hosts .px{color:var(--sky)}
 .hosts h2{font:400 clamp(34px,5vw,56px)/.9 Anton;text-transform:uppercase;margin:8px 0 22px}
-.hgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:860px}
+.hgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 @media(max-width:700px){.hgr{grid-template-columns:1fr;gap:32px;padding-right:8px}}
 .hgr figure{margin:0}
-.hgr img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--blk);box-shadow:8px 8px 0 var(--mus);margin-bottom:22px}
-.hgr figcaption{font:italic 900 22px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
-.hgr figcaption small{display:block;font:400 11px Silkscreen,monospace;font-stretch:100%;font-style:normal;color:var(--sky);margin-top:6px}
+.hgr video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--blk);border:3px solid var(--blk);box-shadow:8px 8px 0 var(--mus)}
 </style>
 <section class="hosts" id="hosts"><div class="wrap"><div class="px">Your hosts</div><h2>Meet the hosts</h2>
-<div class="hgr"><figure><img src="/assets/hosts/keshia-young.webp" alt="Keshia Young smiling in a denim Life Plan shirt" width="1200" height="1500" loading="lazy"><figcaption>Keshia Young<small>Certified Life Planner*</small></figcaption></figure>
-<figure><img src="/assets/hosts/dnar-young.webp" alt="D'Nar Young smiling with his hand on his chin, in a denim Life Plan shirt" width="1200" height="1500" loading="lazy"><figcaption>D'Nar Young<small>Founder, YNG</small><small style="color:#B6BAE0">*Certified by D'Nar</small></figcaption></figure></div>
+<div class="hgr"><figure><video src="/assets/hosts/keshia-host-card.mp4" poster="/assets/hosts/keshia-host-card.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="Keshia, Certified Life Planner, certified by D'Nar, turns to the camera and smiles"></video></figure>
+<figure><video src="/assets/hosts/dnar-host-card.mp4" poster="/assets/hosts/dnar-host-card.jpg" width="640" height="480" autoplay muted loop playsinline preload="metadata" aria-label="D'Nar, The Mastermind, walks in and points at the camera"></video></figure></div>
 </div></section>
 <section class="end"><div class="wrap">
  <div class="px" style="color:var(--sky)">Lines are open</div>
