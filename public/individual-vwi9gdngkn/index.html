@@ -287,6 +287,33 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 <main id="main"></main>
 
 <style>
+.p9 .p9goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.p9goals>div{background:var(--sh2);border-top:6px solid var(--cob);padding:18px}
+.p9goals h3{font-size:22px;line-height:1.1;margin:8px 0 10px;overflow-wrap:anywhere}
+.p9goals p{font-size:15px;margin:0 0 12px}
+.p9goals label{display:block;font-size:13px;color:var(--mid)}
+.p9goals select{display:block;width:100%;font-size:16px;min-height:44px;margin-top:4px}
+.p9 details{border-top:2px solid var(--blk)}
+.p9 details:last-child{border-bottom:2px solid var(--blk)}
+.p9 summary{cursor:pointer;padding:16px 0;min-height:44px}
+.p9 summary b{display:block;font:400 30px/1.05 Anton;text-transform:uppercase;margin:4px 0}
+.p9 summary i{font-style:normal;color:var(--mid)}
+.p9 details ol{list-style:none;margin:0;padding:0}
+.p9 details li{border-top:1px solid var(--rule);padding:12px 0}
+.p9 details li p{margin:6px 0 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px}
+.p9 details li p.own{background:var(--mus);padding:8px 10px;margin-inline:-10px}
+.p9 .rv{background:var(--cob);color:var(--sh);padding:14px 16px;margin:8px 0 18px}
+.p9none{background:var(--sh2);padding:18px;max-width:640px}
+@media(max-width:800px){.p9 .p9goals{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s p9" id="plan90"><div class="wrap">
+ <div class="hd"><div class="n">90</div><h2>Your 90 days, week by week</h2><p class="sub">Built from the goals, scores and first steps you wrote above. If a goal landed under the wrong topic, change it and the weeks change with it.</p></div>
+ <div id="p9"></div>
+ <div class="btns"><button class="btn" id="dlPlan">Download 90-day plan (PDF)</button></div>
+ <div class="status" id="pStatus" role="status" style="color:var(--blk)"></div>
+</div></section>
+
+<style>
 .bonus{background:var(--blk);color:var(--sh)}
 .bonus .hd .n{color:var(--mus)}.bonus .hd .sub{color:#B9B4A9}
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -340,7 +367,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 @media(max-width:700px){.chk{grid-template-columns:1fr}}
 </style>
 <section class="s out" id="handbook"><div class="wrap">
- <div class="hd"><div class="n">PDF</div><h2>Your Life Plan handbook</h2><p class="sub">Every answer you gave, set as a printed program: cover, the eleven sections, your commitment card and your check-in dates. Blank answers are left out.</p></div>
+ <div class="hd"><div class="n">PDF</div><h2>Your Life Plan handbook</h2><p class="sub">Every answer you gave, set as a printed program: cover, your week-by-week 90-day plan, the eleven sections, your commitment card and your check-in dates. Blank answers are left out.</p></div>
  <div class="chk"><div><b id="kSec">0/11</b><span>sections started</span></div><div><b id="kAns">0</b><span>answers written</span></div><div><b id="kPlan">No</b><span>90-day plan ready</span></div></div>
  <div class="btns">
   <button class="btn solid" id="dlPdf">Download handbook (PDF)</button>
@@ -360,6 +387,7 @@ footer .tag2{font:italic 900 22px/1 Archivo;font-stretch:125%;text-transform:upp
 <footer><div class="wrap"><span class="tag2">Your life called. It wants a plan.</span><span class="px">YNG.studio · Life Plan, Powered by YNG · Individual · YNGLP-IND-01</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="/assets/plan90.js"></script>
 <script>
 {
 const AREAS=['Health','Work','Money','Home','Relationships','Fun','Growth','Faith'];
@@ -498,7 +526,7 @@ function render(){
   h+='</div></div></section>';
  }
  $('main').innerHTML=h;
- $('nav').innerHTML=S.map(s=>`<a href="#${s.id}" data-s="${s.id}">${s.n}</a>`).join('')+'<a href="#bonus">$$</a><a href="#handbook">PDF</a>';
+ $('nav').innerHTML=S.map(s=>`<a href="#${s.id}" data-s="${s.id}">${s.n}</a>`).join('')+'<a href="#plan90">90</a><a href="#bonus">$$</a><a href="#handbook">PDF</a>';
  const nm=$('f_name');if(nm)nm.value=C?(data[me()].name||''):(data.name||'');
  S.forEach(s=>{const el=$(s.id);if(el)io.observe(el)});
  refresh();
@@ -520,6 +548,12 @@ function checkins(){
  return out.sort((a,b)=>a.d-b.d);
 }
 const goals=()=>[getV('g1'),getV('g2'),getV('g3')].filter(has);
+/* the week-by-week plan lives in /assets/plan90.js; without it the page and handbook still work */
+const plan90=()=>{try{return window.Plan90?window.Plan90.build({C,AREAS,getV,isEach,nameOf,parse}):null}catch(e){console.error(e);return null}};
+let p9last='';
+function drawPlan(){const box=$('p9');if(!box||!window.Plan90)return;const h=window.Plan90.html(plan90(),{esc,nice});if(h===p9last)return;p9last=h;
+ const open=[...box.querySelectorAll('details')].map(d=>d.open),f=document.activeElement,k=f&&box.contains(f)&&f.dataset.kind;
+ box.innerHTML=h;if(open.length)box.querySelectorAll('details').forEach((d,i)=>d.open=open[i]);if(k){const el=box.querySelector(`[data-kind="${k}"]`);if(el)el.focus()}}
 const signName=()=>C?[nameOf('a'),nameOf('b')].filter(x=>x&&x!=='You'&&x!=='Your partner').join(' & '):(data.name||'');
 function refresh(){
  let n=0,ans=0;
@@ -533,10 +567,12 @@ function refresh(){
  $('card').innerHTML=`<span class="px">Bonus 01 · 90-day commitment card</span><h3>For the next 90 days</h3><div class="px">${ED.we}</div><div class="daily">${has(getV('daily'))?esc(getV('daily')):'<span class="empty">Your daily action goes here</span>'}</div><div class="px" style="margin-bottom:6px">So that by next year</div>${g.length?`<ol>${g.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="empty">Three goals go here.</p>'}<div class="sig"><span>${sn||'Your name'}</span><span>${getV('start')?esc(nice(parse(getV('start')))):'Start date'} · check-in ${esc(getV('checkin')||'day')}</span></div>`;
  const cs=checkins();$('cal').innerHTML=cs.map(c=>`<li class="${c.ms?'ms':''}"><span>${c.l}</span><span>${esc(nice(c.d))}</span></li>`).join('');
  $('calNote').textContent=(getV('start')?'':'No start date yet, so these count from today. ')+(getV('checkin')?'':'Pick a weekly check-in day in the 90-day plan. ')+'Mustard rows are the day 30, 60 and 90 reviews.';
+ drawPlan();
 }
 
 /* events */
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.kind){setV('plan_kinds',Object.assign({},getV('plan_kinds'),{[d.kind]:{t:getV(d.kind),c:t.value}}));return}
  if(d.k){if(d.k==='name'&&C){data[me()].name=t.value;persist();queuePush();refresh();return}setV(d.k,t.value);return}
  if(d.word){const a=(Array.isArray(getV(d.word))?getV(d.word):['','','']).slice();a[+d.i]=t.value;setV(d.word,a);return}
  if(d.row){const a=(Array.isArray(getV(d.row))?getV(d.row):[]).slice();a[+d.i]=Object.assign({},a[+d.i],{[d.p]:t.value});setV(d.row,a);return}
@@ -571,6 +607,7 @@ function fieldText(f,v){if(v===undefined)v=getV(f.k);if(!has(v))return '';
   case 'steps':return v.filter(r=>r&&has(r.s)).map((r,i)=>(i+1)+'. '+r.s+(r.d?'  (by '+nice(parse(r.d))+')':'')).join('\n');
   default:return String(v)}}
 function planText(){let t='LIFE PLAN, POWERED BY YNG · '+ED.label+'\n'+(signName()?'Prepared for '+signName()+'\n':'')+'\n';
+ const p9=plan90();if(p9)t+=window.Plan90.text(p9,nice);
  S.forEach(s=>{const rows=[];s.f.forEach(f=>{if(isEach(f.k))['a','b'].forEach(r=>{const x=fieldText(f,getV(f.k,r));if(x)rows.push([f.l+' ('+nameOf(r)+')',x])});else{const x=fieldText(f);if(x)rows.push([f.l,x])}});
   if(!rows.length)return;t+=s.n+' '+s.t.toUpperCase()+'\n';rows.forEach(r=>t+=r[0]+'\n'+r[1]+'\n\n')});
  t+='CHECK-INS\n'+checkins().map(c=>c.l+': '+nice(c.d)).join('\n');return t}
@@ -581,8 +618,11 @@ let armed=0;$('clearAll').addEventListener('click',e=>{if(!armed){armed=1;e.targ
  if(C){data[me()]={name:data[me()].name};queuePush()}else data={};persist();render();$('oStatus').textContent='Cleared.'});
 
 /* ics */
-$('dlIcs').addEventListener('click',()=>{const p=n=>String(n).padStart(2,'0'),df=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());const now=new Date(),stamp=df(now)+'T'+p(now.getHours())+p(now.getMinutes())+'00';
- const ev=checkins().map((c,i)=>{const e=new Date(c.d);e.setDate(e.getDate()+1);return['BEGIN:VEVENT','UID:yng-lp-'+ED.id+'-'+df(c.d)+'-'+i+'@lifeplan.youngcreativ.co','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+df(c.d),'DTEND;VALUE=DATE:'+df(e),'SUMMARY:LIFE PLAN · '+c.l.toUpperCase(),'DESCRIPTION:'+(c.ms?'Review the 90-day plan and the three goals.':'Weekly check-in. Did it happen? What changes this week?').replace(/,/g,'\\,'),'END:VEVENT'].join('\r\n')}).join('\r\n');
+const icsEsc=s=>s.replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\r?\n/g,'\\n');
+const icsFold=s=>{const enc=new TextEncoder();let out='',n=0;for(const ch of s){const b=enc.encode(ch).length;if(n+b>73){out+='\r\n ';n=1}out+=ch;n+=b}return out};
+const weekNote=(p,d)=>{if(!p)return '';const w=p.weeks.find(w=>d>=w.from&&d<=w.to);return w?'\nThis week:\n'+window.Plan90.weekLines(w,nice).map(l=>'- '+l).join('\n'):''};
+$('dlIcs').addEventListener('click',()=>{const p=n=>String(n).padStart(2,'0'),df=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());const p9=plan90(),now=new Date(),stamp=df(now)+'T'+p(now.getHours())+p(now.getMinutes())+'00';
+ const ev=checkins().map((c,i)=>{const e=new Date(c.d);e.setDate(e.getDate()+1);return['BEGIN:VEVENT','UID:yng-lp-'+ED.id+'-'+df(c.d)+'-'+i+'@lifeplan.youngcreativ.co','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+df(c.d),'DTEND;VALUE=DATE:'+df(e),'SUMMARY:LIFE PLAN · '+c.l.toUpperCase(),icsFold('DESCRIPTION:'+icsEsc((c.ms?'Review the 90-day plan and the three goals.':'Weekly check-in. Did it happen? What changes this week?')+weekNote(p9,c.d))),'END:VEVENT'].join('\r\n')}).join('\r\n');
  save(fname('check-ins.ics'),new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//YNG//Life Plan//EN\r\nCALSCALE:GREGORIAN\r\n'+ev+'\r\nEND:VCALENDAR\r\n'],{type:'text/calendar'}),$('bStatus'))});
 
 /* ===== pdf: catalog layout ===== */
@@ -648,7 +688,7 @@ function items(doc,s){const out=[];
    if(both&&f.t!=='wheel'&&f.t!=='words'){const n=out.length;if(out[n-1].full||out[n-2].full){out[n-1].full=out[n-2].full=true}}}
   else mk(getV(f.k),null)});
  return out}
-function itemH(doc,it,w){if(it.f.t==='wheel')return 34+AREAS.length*15+14;if(it.f.t==='words')return 92;
+function itemH(doc,it,w){if(it.f.t==='wheel')return 34+AREAS.length*15+26;if(it.f.t==='words')return 92;
  P.A(doc,12.5);const lab=doc.splitTextToSize(clean(it.f.l).toUpperCase(),w-20);P.H(doc,8.6);const ls=doc.splitTextToSize(it.txt,w-20);it.lab=lab;it.ls=ls;return 30+lab.length*14+ls.length*11+22}
 function drawItem(doc,it,x,y,w,h,fig){
  doc.setFillColor(...RGB.sh2);doc.rect(x,y,w,h,'F');doc.setFillColor(...(it.f.tn==='now'?RGB.sky:RGB.mus));doc.rect(x,y,4,h,'F');
@@ -662,11 +702,14 @@ function drawItem(doc,it,x,y,w,h,fig){
  if(it.f.t==='words'){P.A(doc,12.5,RGB.blk);doc.text(clean(it.f.l).toUpperCase(),x+12,y+44);P.A(doc,30,RGB.cob);const ws=it.v.filter(has).map(z=>clean(z).toUpperCase());const cw=(w-24)/3;ws.forEach((z,i)=>doc.text(z,x+12+i*cw,y+80,{maxWidth:cw-8}));return}
  P.A(doc,12.5,RGB.blk);doc.text(it.lab,x+12,y+42);P.H(doc,8.6,'normal',[45,44,41]);doc.text(it.ls,x+12,y+42+it.lab.length*14+4);
 }
-function buildPDF(){
- const doc=pdfDoc(),W=612,H=792,X=26,IW=W-52,gap=6;let pg=1;cover(doc,W,H);let y=0,fig=0;
- const np=()=>{doc.addPage();pg++;P.frame(doc,W,H,pg);y=30};
+function buildPDF(only){
+ const doc=pdfDoc(),W=612,H=792,X=26,IW=W-52,gap=6;let pg=1;if(!only)cover(doc,W,H);let y=0,fig=0;
+ const np=()=>{if(only&&!fig){fig=1;P.frame(doc,W,H,pg);y=30;return}doc.addPage();pg++;P.frame(doc,W,H,pg);y=30};
+ const p9=plan90();
+ if(p9){window.Plan90.draw(doc,p9,{P,RGB,clean,nice,np,C,ED,page:()=>pg});y=H}
+ if(only)return doc;
  for(const s of S){
-  const its=items(doc,s);if(!its.length)continue;if(pg===1||y+70+gap+110>H-60)np();else y+=8;
+  const its=items(doc,s);if(!its.length)continue;if(pg===1||y+70+gap+110>H-60){np();if(p9&&!fig){doc.setFillColor(...RGB.red);doc.rect(X,y,IW,30,'F');P.A(doc,17,RGB.mus);doc.text('THE ANSWERS BEHIND THE PLAN',X+12,y+21);y+=36}}else y+=8;
   doc.setFillColor(...RGB.cob);doc.rect(X,y,IW,70,'F');P.A(doc,54,RGB.mus);doc.text(s.n,X+14,y+58);P.A(doc,32,RGB.sh);const T=clean(s.t).toUpperCase();doc.text(T,X+80,y+44);const tEnd=X+80+doc.getTextWidth(T);
   P.H(doc,7.5,'bold',RGB.sky);doc.text(('SITTING '+s.sit+'  -  '+s.m+' MIN').toUpperCase(),X+80,y+60);if(tEnd<X+IW-210){P.H(doc,8,'normal',RGB.sh);doc.text(doc.splitTextToSize(clean(s.note),180),X+IW-14,y+24,{align:'right'})}
   y+=70+gap;
@@ -695,11 +738,12 @@ async function loadLogo(){try{const r=await fetch('/assets/lp-logo-600.png');if(
 async function pdfOut(kind,st){
  st.textContent='Building…';if(!LOGO)LOGO=await loadLogo();
  let tries=0;while(!window.jspdf&&tries<40){await new Promise(r=>setTimeout(r,150));tries++}
- try{let doc;if(kind==='card'){doc=pdfDoc();P.frame(doc,612,792,1);drawCard(doc,96,140,412)}else doc=buildPDF();
-  await save(fname(kind==='card'?'commitment card.pdf':'handbook.pdf'),doc.output('blob'),st)}
+ try{let doc;if(kind==='card'){doc=pdfDoc();P.frame(doc,612,792,1);drawCard(doc,96,140,412)}else{if(kind==='plan'&&!plan90()){st.textContent='Write at least one goal in the 90-day plan first.';return}doc=buildPDF(kind==='plan')}
+  await save(fname(kind==='card'?'commitment card.pdf':kind==='plan'?'90-day plan.pdf':'handbook.pdf'),doc.output('blob'),st)}
  catch(e){console.error(e);st.textContent=e.message==='lib'?'The PDF builder did not load. Check your connection and try again.':'Could not build the PDF.'}
 }
 $('dlPdf').addEventListener('click',()=>pdfOut('book',$('oStatus')));
+$('dlPlan').addEventListener('click',()=>pdfOut('plan',$('pStatus')));
 $('dlCard').addEventListener('click',()=>pdfOut('card',$('bStatus')));
 
 /* ===== couples: rooms and live sync ===== */
