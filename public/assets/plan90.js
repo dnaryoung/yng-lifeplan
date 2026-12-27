@@ -25,23 +25,24 @@ const KINDS=[
  ['fun','Fun',/\b(fun|hobby|hobbies|play|concerts?|adventure)\b/i],
  ['habit','A habit to keep up',/$^/],
  ['general','Something else',/$^/]];
-const baseOf=t=>(KINDS.find(k=>k[2].test(t))||KINDS[KINDS.length-1])[0];
+const baseOf=(t,K=KINDS)=>(K.find(k=>k[2].test(t))||K[K.length-1])[0];
 /* "four nights a week", "every morning": the goal is a rhythm, so the plan builds the rhythm */
-const often=t=>(t.match(/\b(?:every (?:single )?(?:day|night|morning|evening|week|sunday|saturday)|daily|(?:\d|one|two|three|four|five|six|once|twice)(?: (?:times|days|nights|mornings|evenings))?(?: (?:a|per|each|every))? week)\b/i)||[''])[0].toLowerCase();
-const kindOf=t=>{const b=baseOf(t);return often(t)&&!['debt','save','income','house','job','launch'].includes(b)?'habit':b};
+const often=t=>(t.match(/\b(?:every (?:single )?(?:day|night|morning|evening|week|sunday|saturday)|daily|(?:once|twice|(?:\d|one|two|three|four|five|six) (?:times|days|nights|mornings|evenings))(?: (?:a|per|each|every))? week)\b/i)||[''])[0].toLowerCase();
+const NOHABIT=['debt','save','income','house','job','launch'];
+const kindOf=(t,S=LIFE)=>{const b=baseOf(t,S.KINDS);return often(t)&&!S.NOHABIT.includes(b)?'habit':b};
 
 /* ---- numbers in the goal: "$12,000", "12k", "24 books" ---- */
 const money=n=>'$'+Math.ceil(n).toLocaleString('en-US');
-function numbers(t,kind){
+function numbers(t,kind,MONEY=['debt','save','income','launch']){
  const o={};
- if(['debt','save','income','launch'].includes(kind)){
+ if(MONEY.includes(kind)){
   const m=[...t.matchAll(/(\$\s?)?(\d[\d,]*(?:\.\d+)?)\s?(k|thousand|million|m)?\b/gi)].filter(x=>x[1]||/^(k|thousand|million)$/i.test(x[3]||''));
   if(m.length===1&&!/(\/|\ba |\bper |\beach |\bevery )\s?(mo|month|week|wk|day|hour|paycheck)|\b(monthly|weekly|hourly|daily)\b/i.test(t)){
    let v=parseFloat(m[0][2].replace(/,/g,''));const u=(m[0][3]||'').toLowerCase();
    if(u==='k'||u==='thousand')v*=1000;if(u==='m'||u==='million')v*=1e6;
    if(v>=100)o.amt=v}}
- const c=t.match(/\b(\d{1,4})\s+(?:new |more |paying )?(books|clients|customers|songs|episodes|videos|classes|courses|trips|dates|date nights|dinners|chapters|sales)\b/i);
- if(c&&+c[1]>=4){o.cnt=+c[1];o.unit=c[2].toLowerCase()}
+ const c=t.match(/(?:^|[^\d,.$])(\d{1,3}(?:,\d{3})+|\d+)\s+(?:(?!of |percent )[a-z]+ )?(books|clients|customers|members|subscribers|followers|leads|reviews|orders|contracts|songs|episodes|videos|classes|courses|trips|dates|date nights|dinners|chapters|sales)\b/i);
+ const cn=c&&+c[1].replace(/,/g,'');if(cn>=4){o.cnt=cn;o.unit=c[2].toLowerCase()}
  return o;
 }
 
@@ -171,6 +172,9 @@ const KEEP={
  Fun:['Do one thing just because you like it.','Say yes to something you would usually skip.','Plan one day with nothing useful in it.'],
  Growth:['Pick one book or class.','Give it an hour a week.','Teach someone what you learned.'],
  Faith:['Choose one quiet time and place.','Ask one person to walk with you in it.','Serve somewhere once.']};
+const LIFE={KINDS,T,G,AREA,KEEP,NOHABIT,cost:'audit_low',fallback:['known_future','known_us'],becoming:'Who you are becoming',nowords:'SOMEONE WHO KEEPS THE PLAN'};
+/* other editions register here, see plan90-business.js */
+const SETS={};
 const PHASE=[{t:'Set it up',s:'Get the facts, clear the way and start small.',a:1,b:4,n:30,qs:['What moved?','What did you avoid, and why?','What changes for the next 30 days?']},
  {t:'Build it',s:'Do the real work while the habit carries you.',a:5,b:8,n:60,qs:['Which goal is ahead, and which is behind?','What should you stop doing?','Who can help with the last 30 days?']},
  {t:'Make it stick',s:'Finish what you started and set up what comes next.',a:9,b:13,n:90,qs:['What is different from day one?','What are you proud of?','What are the next 90 days for?']}];
@@ -180,23 +184,23 @@ const has=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
 
 /* api: {C, AREAS, getV, isEach, nameOf, parse} from the page. Returns null when there is nothing to plan from. */
 function build(api){
- const {C,AREAS,getV,isEach,nameOf,parse}=api,roles=C?['a','b']:[null];
+ const {C,AREAS,getV,isEach,nameOf,parse}=api,roles=C?['a','b']:[null],S=SETS[api.edition]||LIFE,{T,G,AREA,KEEP}=S;
  const start=parse(getV('start'))||new Date();start.setHours(0,0,0,0);
  const wheels=roles.map(r=>getV('wheel',r)||{});
  const scores=AREAS.map(a=>{const v=wheels.map(w=>w[a]).filter(Boolean);return{a,v:v.length?v.reduce((x,y)=>x+y,0)/v.length:0,each:wheels.map(w=>w[a]||0)}});
  const low=scores.filter(s=>s.v).sort((x,y)=>x.v-y.v);
  const picks=getV('plan_kinds')||{},goals=[];
- ['g1','g2','g3'].forEach(k=>{const t=getV(k);if(!has(t))return;const p=picks[k];goals.push({k,t:String(t).trim(),kind:p&&p.t===t&&(T[p.c]||p.c==='general')?p.c:kindOf(String(t))})});
- const touched=()=>new Set(goals.flatMap(g=>AREAS.filter(a=>(AREA[a]||[]).includes(g.kind==='habit'?baseOf(g.t):g.kind))));
+ ['g1','g2','g3'].forEach(k=>{const t=getV(k);if(!has(t))return;const p=picks[k];goals.push({k,t:String(t).trim(),kind:p&&p.t===t&&(T[p.c]||p.c==='general')?p.c:kindOf(String(t),S)})});
+ const touched=()=>new Set(goals.flatMap(g=>AREAS.filter(a=>(AREA[a]||[]).includes(g.kind==='habit'?baseOf(g.t,S.KINDS):g.kind))));
  /* fewer than three goals: fill in from the lowest scores, and say so */
  for(const s of low){if(goals.length>=3||s.v>6)break;if(touched().has(s.a))continue;goals.push({t:`Bring ${s.a} up from ${fmt(s.v)} out of 10`,kind:AREA[s.a][0],auto:true})}
  if(!goals.length)return null;
  const seen=new Set(),quoted=new Set();let gi=0;
  goals.forEach((g,i)=>{
-  g.n=i+1;const x=Object.assign(numbers(g.t,g.kind),{couple:C,often:often(g.t)});
+  g.n=i+1;const x=Object.assign(numbers(g.t,g.kind,S.MONEY),{get:k=>{const v=getV(k);if(!has(v))return '';const l=String(v).trim().split('\n')[0].replace(/[.\s]+$/,'');return l.length<=60?l:''},couple:C,often:often(g.t)});
   const tpl=g.kind!=='general'&&!seen.has(g.kind)?T[g.kind]:G[[1,0,2][gi++]];seen.add(g.kind);
   g.day90=tpl.d(x);g.moves=tpl.w(x);
-  const src=(T[g.kind==='habit'?baseOf(g.t):g.kind]||{q:['known_future','known_us']}).q;
+  const src=(T[g.kind==='habit'?baseOf(g.t,S.KINDS):g.kind]||{}).q||S.fallback;
   for(const k of src){if(quoted.has(k))continue;let q=null;
    if(isEach(k)){const r=roles.find(r=>has(getV(k,r)));if(r)q={who:nameOf(r),t:getV(k,r)}}else if(has(getV(k)))q={t:getV(k)};
    if(q){quoted.add(k);g.said={who:q.who,t:String(q.t).replace(/\s*\n+\s*/g,'; ').trim()};break}}
@@ -208,7 +212,7 @@ function build(api){
  const phases=PHASE.map((p,i)=>Object.assign({},p,{review:day(start,p.n),weeks:weeks.slice(p.a-1,p.b),keep:gap?KEEP[gap.a][i]:null}));
  const each=k=>roles.filter(r=>has(getV(k,r))).map(r=>({who:r&&nameOf(r),t:String(getV(k,r)).trim()}));
  const one=k=>has(getV(k))?String(getV(k)).trim():'';
- return{start,end:day(start,90),dated:!!parse(getV('start')),goals,phases,weeks,later,scores,low:low.slice(0,2),gap,cost:each('audit_low'),
+ return{start,end:day(start,90),dated:!!parse(getV('start')),goals,phases,weeks,later,scores,low:low.slice(0,2),gap,cost:each(S.cost),S,extra:S.extra?S.extra(getV,has):null,
   words:((C?getV('us_words'):getV('words'))||[]).filter(has),daily:one('daily'),checkin:one('checkin'),tell:one('tell'),drop:C?'':[one('body_drop'),one('stopped')].filter(Boolean).join('; '),
   parts:C?each('my_part'):[],ritual:C?one('daily_ritual'):'',moneyDay:C?one('money_meeting'):'',
   tired:roles.filter(r=>{const e=getV('energy',r);return e&&e<=4}).map(r=>({who:r&&nameOf(r),v:getV('energy',r)}))};
@@ -218,6 +222,7 @@ const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
 /* ---- plain text, for Copy as text ---- */
 function text(p,nice){
  let o='YOUR 90-DAY PLAN\n'+nice(p.start)+' to '+nice(p.end)+'\n'+(p.daily?'Every day: '+p.daily+'\n':'')+'\n';
+ if(p.S.text)o+=p.S.text(p);
  p.goals.forEach(g=>o+=`Goal ${g.n}: ${g.t}\nBy day 90: ${g.day90}\n\n`);
  p.phases.forEach((h,i)=>{o+=`MONTH ${i+1}: ${h.t.toUpperCase()}\n`;h.weeks.forEach(w=>{o+=`Week ${w.n} (${nice(w.from)} to ${nice(w.to)})\n`+weekLines(w,nice).map(l=>'[ ] '+l).join('\n')+'\n'});
   if(h.keep)o+=`This month for ${p.gap.a}: ${h.keep}\n`;o+=`Day ${h.n} review, ${nice(h.review)}: ${h.qs.join(' ')}\n\n`});
@@ -229,8 +234,8 @@ const weekLines=(w,nice)=>w.steps.map(s=>'Your step: '+s.t+(s.d?' (by '+nice(s.d
 function html(p,api){
  const {esc,nice}=api;
  if(!p)return '<p class="p9none">Write at least one goal in the 90-day plan above, or score your areas in the audit, and your plan builds itself here.</p>';
- const opts=g=>KINDS.map(k=>`<option value="${k[0]}"${k[0]===g.kind?' selected':''}>${k[1]}</option>`).join('');
- return `<div class="p9goals">${p.goals.map(g=>`<div><span class="px">Goal 0${g.n}${g.auto?' · suggested from your audit':''}</span><h3>${esc(g.t)}</h3><p><b>By day 90:</b> ${esc(g.day90)}</p>${g.auto?'':`<label>This goal is about<select data-kind="${g.k}">${opts(g)}</select></label>`}</div>`).join('')}</div>`+
+ const opts=g=>p.S.KINDS.map(k=>`<option value="${k[0]}"${k[0]===g.kind?' selected':''}>${k[1]}</option>`).join('');
+ return (p.S.html?p.S.html(p,api):'')+`<div class="p9goals">${p.goals.map(g=>`<div><span class="px">Goal 0${g.n}${g.auto?' · suggested from your audit':''}</span><h3>${esc(g.t)}</h3><p><b>By day 90:</b> ${esc(g.day90)}</p>${g.auto?'':`<label>This goal is about<select data-kind="${g.k}">${opts(g)}</select></label>`}</div>`).join('')}</div>`+
  p.phases.map((h,i)=>`<details data-ph="${i}"${i?'':' open'}><summary><span class="px">Month ${i+1} · weeks ${h.a} to ${h.b}</span><b>${h.t}</b><i>${h.s}</i></summary><ol>${h.weeks.map(w=>`<li><span class="px">Week ${w.n} · ${esc(nice(w.from))}</span>${w.steps.map(s=>`<p class="own"><b>Your step</b>${esc(s.t)}${s.d?' (by '+esc(nice(s.d))+')':''}</p>`).join('')}${w.moves.map(m=>`<p><b>Goal ${m.g}</b>${esc(m.t)}</p>`).join('')}</li>`).join('')}</ol><p class="rv"><b>Day ${h.n} review · ${esc(nice(h.review))}</b> ${h.qs.join(' ')}${h.keep?`<br><b>${esc(p.gap.a)} is ${fmt(p.gap.v)} out of 10 and no goal covers it.</b> This month: ${esc(h.keep)}`:''}</p></details>`).join('');
 }
 
@@ -252,8 +257,8 @@ function draw(doc,p,api){
  P.H(doc,8.6,'normal',INK);const cost=p.cost.map(c=>(c.who?c.who+': ':'')+c.t);
  if(cost.length){let yy=y+(p.low.length?51:34);const mx=cost.length>1?2:4;cost.forEach(c=>{const l=lines('"'+c.replace(/\s*\n+\s*/g,' ')+'"',hw-28,mx);doc.text(l,X+14,yy);yy+=l.length*10.5+2})}
  else if(!p.low.length)doc.text(lines('Score your eight areas in the audit and your starting point shows up here.',hw-28),X+14,y+34);
- const x2=X+hw+6;fill(RGB.sh2,x2,y,hw,h1);fill(RGB.mus,x2,y,4,h1);lab('Who you are becoming',x2+14,y+16);
- P.A(doc,24,RGB.cob);doc.text(lines(p.words.length?p.words.join(' / ').toUpperCase():'SOMEONE WHO KEEPS THE PLAN',hw-28,2),x2+14,y+44);
+ const x2=X+hw+6;fill(RGB.sh2,x2,y,hw,h1);fill(RGB.mus,x2,y,4,h1);lab(p.S.becoming,x2+14,y+16);
+ P.A(doc,24,RGB.cob);doc.text(lines(p.words.length?p.words.join(' / ').toUpperCase():p.S.nowords,hw-28,2),x2+14,y+44);
  y+=h1+6;
  const parts=p.parts;fill(RGB.mus,X,y,IW,62);lab(ED.we,X+14,y+16,RGB.blk);P.A(doc,20,RGB.blk);const dl=lines((p.daily||'________________________').toUpperCase(),IW-28,2);if(dl.length>1)P.A(doc,16);doc.text(dl.length>1?lines(p.daily.toUpperCase(),IW-28,2):dl,X+14,y+(dl.length>1?33:42));y+=68;
  for(const g of p.goals){
@@ -290,15 +295,18 @@ function draw(doc,p,api){
   const qw=(IW-12)/3;h.qs.forEach((q,j)=>{const x=X+j*(qw+6);fill([255,255,255],x,y,qw,72);P.H(doc,8.2,'bold',RGB.blk);doc.text(lines(q,qw-18,2),x+9,y+14);doc.setDrawColor(...RGB.rule);doc.setLineWidth(.6);[42,60].forEach(o=>doc.line(x+9,y+o,x+qw-9,y+o))});
  });
 
+ /* an edition can add its own pages here */
+ if(p.S.pages)p.S.pages(p,{doc,P,RGB,np,band,lines,fill,lab,box,X,IW,B,hw,x2,INK,clean,nice});
+
  /* 3. how it holds together */
  np();band('Keep it going','Print this page and put it where you will see it.',p.checkin?'Check in every '+p.checkin:'Pick a weekly check-in day');
  y=106;fill(RGB.mus,X,y,IW,204);lab(ED.we+'  -  mark each day you do it',X+14,y+16,RGB.blk);P.A(doc,17,RGB.blk);doc.text(lines((p.daily||'________________________').toUpperCase(),IW-28,1),X+14,y+36);
  for(let i=0;i<90;i++){const c=i%15,r=Math.floor(i/15),x=X+14+c*35.6,yy=y+48+r*25,m=(i+1)%30===0;fill(m?RGB.red:RGB.sh,x,yy,33,22);P.H(doc,6.5,'bold',m?RGB.sh:RGB.mid);doc.text(String(i+1),x+3,yy+8)}
  y+=210;
  const h2=164;fill(RGB.sh2,X,y,hw,h2);fill(RGB.cob,X,y,4,h2);P.A(doc,15,RGB.blk);doc.text('THE WEEKLY CHECK-IN',X+14,y+24);
- let yy=y+42;['Did I do the daily action? How many days?','Which moves got done, and which did not?','What got in the way?','What are the three moves for next week?'].forEach((q,i)=>{if(C)q=q.replace('Did I','Did we');P.A(doc,11,RGB.red);doc.text(String(i+1),X+14,yy);P.H(doc,9,'normal',INK);const l=lines(q,hw-46);doc.text(l,X+30,yy);yy+=l.length*11+5});
+ let yy=y+42;(p.S.checkin||['Did I do the daily action? How many days?','Which moves got done, and which did not?','What got in the way?','What are the three moves for next week?']).forEach((q,i)=>{if(C)q=q.replace('Did I','Did we');P.A(doc,11,RGB.red);doc.text(String(i+1),X+14,yy);P.H(doc,9,'normal',INK);const l=lines(q,hw-46);doc.text(l,X+30,yy);yy+=l.length*11+5});
  P.H(doc,8.6,'bold',RGB.blk);
- const miss=p.tired.length&&!C?`Your energy is ${p.tired[0].v} out of 10 right now. If a week gets away from you, keep the daily action and move one item forward, not three.`:'If a week gets away from you, do not double up. Keep the daily action, pick the one move that matters most, and start again on your check-in day.';
+ const miss=p.S.miss?p.S.miss:p.tired.length&&!C?`Your energy is ${p.tired[0].v} out of 10 right now. If a week gets away from you, keep the daily action and move one item forward, not three.`:'If a week gets away from you, do not double up. Keep the daily action, pick the one move that matters most, and start again on your check-in day.';
  doc.text(lines(miss,hw-28,4),X+14,yy+4);
  fill(RGB.sh2,x2,y,hw,h2);fill(RGB.red,x2,y,4,h2);P.A(doc,15,RGB.blk);doc.text('SCORE IT AGAIN',x2+14,y+24);
  const cx=[158,196,234,264].map(o=>x2+o-24);P.H(doc,6.5,'bold',RGB.mid);['TODAY','DAY 30','DAY 60','DAY 90'].forEach((t,i)=>doc.text(t,x2+[132,170,208,246][i],y+38,{align:'center'}));
@@ -313,5 +321,5 @@ function draw(doc,p,api){
  if(B-y>70){fill([255,255,255],X,y,IW,B-y);lab('Notes',X+14,y+16);doc.setDrawColor(...RGB.rule);doc.setLineWidth(.6);for(let yy=y+38;yy<B-8;yy+=20)doc.line(X+14,yy,X+IW-14,yy)}
 }
 
-window.Plan90={build,html,text,draw,weekLines,kindOf,KINDS,T,G};
+window.Plan90={SETS,often,money,build,html,text,draw,weekLines,kindOf,KINDS,T,G};
 })();
